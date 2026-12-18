@@ -946,16 +946,30 @@
       background: var(--red);
     }
 
-    /* Week View Horizontal Scroll on narrow screens with sticky gutter */
+    /* Week View Horizontal & Vertical Scroll with sticky header + time gutter */
     .week-scroll-wrap {
-      overflow-x: auto;
+      overflow: auto;
+      max-height: 620px;
       -webkit-overflow-scrolling: touch;
       scroll-snap-type: x proximity;
     }
     .week-min-width {
       min-width: 680px;
     }
-    #weekHeader .timeline-gutter-hdr,
+    #weekScroll {
+      max-height: none;
+      overflow: visible;
+    }
+    #weekHeader {
+      position: sticky;
+      top: 0;
+      z-index: 15;
+    }
+    #weekHeader .timeline-gutter-hdr {
+      position: sticky;
+      left: 0;
+      z-index: 20;
+    }
     #weekBody .time-gutter {
       position: sticky;
       left: 0;
@@ -1402,7 +1416,8 @@
       }
       .swipe-hint { display: block; }
 
-      .timeline-scroll {
+      .timeline-scroll,
+      .week-scroll-wrap {
         max-height: clamp(380px, 58dvh, 560px);
       }
 
@@ -2716,8 +2731,9 @@
       }
 
       function scrollTimelineSmart(scrollId, nowMs) {
-        const el = document.getElementById(scrollId);
-        if (!el) return;
+        const rawEl = document.getElementById(scrollId);
+        if (!rawEl) return;
+        const el = (scrollId === 'weekScroll' && rawEl.closest('.week-scroll-wrap')) || rawEl;
         const h = new Date(nowMs).getHours();
         const targetPx = Math.max(0, (h - 2) * 60);
         el.scrollTop = targetPx;
