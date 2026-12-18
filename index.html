@@ -1313,8 +1313,15 @@
     /* ==================== RESPONSIVE BREAKPOINTS ==================== */
     @media (max-width: 860px) {
       .input-grid, .day-layout, .data-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
+    }
+    .card, .main, .app-shell {
+      min-width: 0;
+      max-width: 100%;
+    }
+    .app-shell {
+      overflow-x: hidden;
     }
 
     @media (max-width: 768px) {

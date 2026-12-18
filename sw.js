@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lifelog-v1';
+const CACHE_NAME = 'lifelog-v2';
 const FILES = ['./', './index.html', './manifest.json', './icon.png'];
 
 self.addEventListener('install', (e) => {
